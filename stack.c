@@ -1,3 +1,14 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   stack.c                                            :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: ecahours <ecahours@learner.42.tech>        +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/29 15:23:52 by ecahours          #+#    #+#             */
+/*   Updated: 2026/12/29 16:06:14 by ecahours         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
 
 #include "push_swap.h"
 
@@ -56,12 +67,18 @@ int	add_number(t_stack **stack, char *str)
 	long	nb;
 	t_stack	*maillon;
 
-	if (!parse_number(str, &nb) || is_duplicate(*stack, nb))
-		return (0);
-	maillon = new_node(nb);
-	if (maillon == NULL)
-		return (0);
-	add_back(stack, maillon);
-	return (1);
+	if (is_number(str) == 1)
+	{
+		nb = ft_atol(str);
+		if (nb > 2147483647 || nb < -2147483648)
+			return (0);
+		if (is_duplicate(*stack, nb))
+			return (0);
+		maillon = new_node(nb);
+		if (maillon == NULL)
+			return (0);
+		add_back(stack, maillon);
+		return (1);
+	}
 	return (0);
 }
