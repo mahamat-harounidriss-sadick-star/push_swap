@@ -1,3 +1,14 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   stack.c                                            :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: midriss <mdriss@learner.42.tech>           +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/29 15:23:52 by ecahours          #+#    #+#             */
+/*   Updated: 2026/12/30 17:01:45 by midriss          ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
 
 #include "push_swap.h"
 
@@ -53,8 +64,8 @@ void	free_stack(t_stack **stack)
 
 int	add_number(t_stack **stack, char *str)
 {
-	int	nb;
-	t_stack	*maillon;
+	int nb;
+	t_stack *maillon;
 
 	if (!parse_number(str, &nb) || is_duplicate(*stack, nb))
 		return (0);
@@ -63,5 +74,4 @@ int	add_number(t_stack **stack, char *str)
 		return (0);
 	add_back(stack, maillon);
 	return (1);
-	return (0);
 }

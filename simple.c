@@ -1,3 +1,14 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   simple.c                                           :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: midriss <mdriss@learner.42.tech>           +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/29 15:23:44 by ecahours          #+#    #+#             */
+/*   Updated: 2026/12/30 17:03:07 by midriss          ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
 
 #include "push_swap.h"
 
@@ -59,28 +70,6 @@ void	min_to_top(t_stack **a, t_stack **b, t_stats *stats)
 			pos++;
 		}
 	}
-}
-
-void	sort_small(t_stack **a, t_stack **b, t_stats *stats)
-{
-	int	first;
-	int	second;
-	int	third;
-
-	if (!has_two_nodes(a))
-		return ;
-	if (stack_size(*a) == 3)
-	{
-		first = (*a)->nb;
-		second = (*a)->next->nb;
-		third = (*a)->next->next->nb;
-		if (first > second && first > third)
-			execute_op(OP_RA, a, b, stats);
-		else if (second > first && second > third)
-			execute_op(OP_RRA, a, b, stats);
-	}
-	if ((*a)->nb > (*a)->next->nb)
-		execute_op(OP_SA, a, b, stats);
 }
 
 void	simple_sort(t_stack **a, t_stack **b, t_stats *stats)

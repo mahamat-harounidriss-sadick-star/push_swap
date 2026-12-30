@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   parse.c                                            :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: midriss <mdriss@learner.42.tech>           +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/30 17:23:39 by midriss           #+#    #+#             */
+/*   Updated: 2026/12/30 17:23:42 by midriss          ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "push_swap.h"
 
 int	parse_number(const char *str, int *out)
@@ -18,7 +30,7 @@ int	parse_number(const char *str, int *out)
 	while (*str >= '0' && *str <= '9')
 	{
 		res = res * 10 + (*str - '0');
-		if (res * sign > 2147483647 || res* sign < -2147483648)
+		if (res * sign > 2147483647 || res * sign < -2147483648)
 			return (0);
 		str++;
 	}

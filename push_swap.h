@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   push_swap.h                                        :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: midriss <mdriss@learner.42.tech>           +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/29 15:23:03 by ecahours          #+#    #+#             */
+/*   Updated: 2026/12/30 17:22:43 by midriss          ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #ifndef PUSH_SWAP_H
 # define PUSH_SWAP_H
 
@@ -39,6 +51,7 @@ typedef struct s_stack
 {
 	int				nb;
 	struct s_stack	*next;
+	int				rank;
 }					t_stack;
 
 void				sa(t_stack **a);
@@ -77,7 +90,7 @@ void				print_op(t_operation op);
 
 t_stack				*new_node(int nb);
 void				add_back(t_stack **stack, t_stack *new);
-int					parse_number(const char *str, int *out);
+int	parse_number(const char *str, int *out);
 int					is_duplicate(t_stack *stack, int nb);
 void				free_stack(t_stack **stack);
 int					add_number(t_stack **stack, char *str);
@@ -88,5 +101,9 @@ int					stack_size(t_stack *stack);
 void	min_to_top(t_stack **a, t_stack **b, t_stats *stats);
 void	simple_sort(t_stack **a, t_stack **b, t_stats *stats);
 void	sort_small(t_stack **a, t_stack **b, t_stats *stats);
+void	sort_five(t_stack **a, t_stack **b, t_stats *stats);
+void	set_ranks(t_stack *stack);
+int	count_bits(int size);
+void	radix_sort(t_stack **a, t_stack **b, t_stats *stats);
 
 #endif
