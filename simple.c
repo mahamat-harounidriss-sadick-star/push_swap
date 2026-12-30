@@ -61,6 +61,28 @@ void	min_to_top(t_stack **a, t_stack **b, t_stats *stats)
 	}
 }
 
+void	sort_small(t_stack **a, t_stack **b, t_stats *stats)
+{
+	int	first;
+	int	second;
+	int	third;
+
+	if (!has_two_nodes(a))
+		return ;
+	if (stack_size(*a) == 3)
+	{
+		first = (*a)->nb;
+		second = (*a)->next->nb;
+		third = (*a)->next->next->nb;
+		if (first > second && first > third)
+			execute_op(OP_RA, a, b, stats);
+		else if (second > first && second > third)
+			execute_op(OP_RRA, a, b, stats);
+	}
+	if ((*a)->nb > (*a)->next->nb)
+		execute_op(OP_SA, a, b, stats);
+}
+
 void	simple_sort(t_stack **a, t_stack **b, t_stats *stats)
 {
 	int	size_a;
@@ -68,7 +90,7 @@ void	simple_sort(t_stack **a, t_stack **b, t_stats *stats)
 
 	size_a = stack_size(*a);
 	size_b = stack_size(*b);
-	while (size_a != 0)
+	while (size_a > 1)
 	{
 		min_to_top(a, b, stats);
 		execute_op(OP_PB, a, b, stats);

@@ -53,7 +53,7 @@ void	free_stack(t_stack **stack)
 
 int	add_number(t_stack **stack, char *str)
 {
-	long	nb;
+	int	nb;
 	t_stack	*maillon;
 
 	if (!parse_number(str, &nb) || is_duplicate(*stack, nb))

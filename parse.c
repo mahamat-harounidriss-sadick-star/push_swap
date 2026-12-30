@@ -11,16 +11,16 @@ int	parse_number(const char *str, int *out)
 	{
 		if (*str == '-')
 			sign = -1;
-		*str++;
+		str++;
 	}
-	if (*str)
+	if (!*str)
 		return (0);
 	while (*str >= '0' && *str <= '9')
 	{
 		res = res * 10 + (*str - '0');
 		if (res * sign > 2147483647 || res* sign < -2147483648)
 			return (0);
-		*str++;
+		str++;
 	}
 	if (*str)
 		return (0);

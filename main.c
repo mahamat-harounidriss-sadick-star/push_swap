@@ -4,7 +4,9 @@ int	main(int argc, char **argv)
 {
 	t_stack	*a;
 	t_stack	*b;
+	t_stats stats;
 
+	stats = (t_stats){0};
 	a = NULL;
 	b = NULL;
 	if (fill_stack(&a, argc, argv) == 0)
@@ -20,7 +22,10 @@ int	main(int argc, char **argv)
 		free_stack(&b);
 		return (0);
 	}
-	simple_sort(&a, &b);
+	if (stack_size(a) <= 3)
+		sort_small(&a, &b, &stats);
+	else
+		simple_sort(&a, &b, &stats);
 	free_stack(&a);
 	free_stack(&b);
 	return (0);

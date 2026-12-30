@@ -85,7 +85,8 @@ int					fill_stack(t_stack **stack, int argc, char **argv);
 double				compute_disorder(t_stack *stack);
 int					min_position(t_stack *stack);
 int					stack_size(t_stack *stack);
-void				min_to_top(t_stack **a);
-void				simple_sort(t_stack **a, t_stack **b);
+void	min_to_top(t_stack **a, t_stack **b, t_stats *stats);
+void	simple_sort(t_stack **a, t_stack **b, t_stats *stats);
+void	sort_small(t_stack **a, t_stack **b, t_stats *stats);
 
 #endif
