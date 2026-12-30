@@ -6,7 +6,7 @@
 /*   By: ecahours <ecahours@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/29 15:22:53 by ecahours          #+#    #+#             */
-/*   Updated: 2026/12/29 16:06:01 by ecahours         ###   ########.fr       */
+/*   Updated: 2026/12/30 20:02:46 by ecahours         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -62,13 +62,15 @@ int	fill_stack(t_stack **stack, int argc, char **argv)
 	i = 1;
 	while (i < argc)
 	{
-		if (add_number(stack, argv[i]) == 0)
+		if (get_strategy(argv[i]) == 0)
 		{
-			free_stack(stack);
-			return (0);
+			if (add_number(stack, argv[i]) == 0)
+			{
+				free_stack(stack);
+				return (0);
+			}
 		}
-		else
-			i++;
+		i++;
 	}
 	return (1);
 }

@@ -3,18 +3,25 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: midriss <mdriss@learner.42.tech>           +#+  +:+       +#+        */
+/*   By: ecahours <ecahours@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/29 15:22:40 by ecahours          #+#    #+#             */
-/*   Updated: 2026/12/30 17:22:35 by midriss          ###   ########.fr       */
+/*   Updated: 2026/12/30 20:19:10 by ecahours         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-static void	sort_stack(t_stack **a, t_stack **b, t_stats *stats)
+static void	sort_stack(t_stack **a, t_stack **b, t_stats *stats, int strategy)
 {
-	if (stack_size(*a) <= 3)
+	if (strategy == 1)
+		simple_sort(a, b, stats);
+	else if (strategy == 3)
+	{
+		set_ranks(*a);
+		radix_sort(a, b, stats);
+	}
+	else if (stack_size(*a) <= 3)
 		sort_small(a, b, stats);
 	else if (stack_size(*a) <= 5)
 		sort_five(a, b, stats);
@@ -47,7 +54,7 @@ int	main(int argc, char **argv)
 		free_stack(&b);
 		return (0);
 	}
-	sort_stack(&a, &b, &stats);
+	sort_stack(&a, &b, &stats, find_strategy(argv));
 	free_stack(&a);
 	free_stack(&b);
 	return (0);

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: midriss <mdriss@learner.42.tech>           +#+  +:+       +#+        */
+/*   By: ecahours <ecahours@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/29 15:23:03 by ecahours          #+#    #+#             */
-/*   Updated: 2026/12/30 17:22:43 by midriss          ###   ########.fr       */
+/*   Updated: 2026/12/30 20:02:36 by ecahours         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -106,5 +106,8 @@ void				sort_five(t_stack **a, t_stack **b, t_stats *stats);
 void				set_ranks(t_stack *stack);
 int					count_bits(int size);
 void				radix_sort(t_stack **a, t_stack **b, t_stats *stats);
+int					get_strategy(char *str);
+int					ft_strcmp(char *s1, char *s2);
+int					find_strategy(char **argv);
 
 #endif
