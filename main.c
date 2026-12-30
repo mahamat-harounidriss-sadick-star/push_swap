@@ -12,6 +12,18 @@
 
 #include "push_swap.h"
 
+static void	sort_stack(t_stack **a, t_stack **b, t_stats *stats)
+{
+	if (stack_size(*a) <= 3)
+		sort_small(a, b, stats);
+	else if (stack_size(*a) <= 5)
+		sort_five(a, b, stats);
+	else
+		simple_sort(a, b, stats);
+	set_ranks(*a);
+	radix_sort(a, b, stats);
+}
+
 int	main(int argc, char **argv)
 {
 	t_stack	*a;
@@ -34,14 +46,7 @@ int	main(int argc, char **argv)
 		free_stack(&b);
 		return (0);
 	}
-	if (stack_size(a) <= 3)
-		sort_small(&a, &b, &stats);
-	else if (stack_size(a) <= 5)
-		sort_five(&a, &b, &stats);
-	else
-		simple_sort(&a, &b, &stats);
-	set_ranks(a);
-	radix_sort(&a, &b, &stats);
+	sort_stack(&a, &b, &stats);
 	free_stack(&a);
 	free_stack(&b);
 	return (0);
