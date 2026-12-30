@@ -1,0 +1,67 @@
+
+#include "push_swap.h"
+
+t_stack	*new_node(int nb)
+{
+	t_stack	*node;
+
+	node = malloc(sizeof(t_stack));
+	if (node == NULL)
+		return (NULL);
+	node->nb = nb;
+	node->next = NULL;
+	return (node);
+}
+
+void	add_back(t_stack **stack, t_stack *new)
+{
+	t_stack	*last;
+
+	if (*stack == NULL)
+	{
+		(*stack) = new;
+		return ;
+	}
+	last = (*stack);
+	while (last->next != NULL)
+		last = last->next;
+	last->next = new;
+}
+
+int	is_duplicate(t_stack *stack, int nb)
+{
+	while (stack)
+	{
+		if (stack->nb == nb)
+			return (1);
+		stack = stack->next;
+	}
+	return (0);
+}
+
+void	free_stack(t_stack **stack)
+{
+	t_stack	*tmp;
+
+	while (*stack)
+	{
+		tmp = (*stack);
+		(*stack) = (*stack)->next;
+		free(tmp);
+	}
+}
+
+int	add_number(t_stack **stack, char *str)
+{
+	long	nb;
+	t_stack	*maillon;
+
+	if (!parse_number(str, &nb) || is_duplicate(*stack, nb))
+		return (0);
+	maillon = new_node(nb);
+	if (maillon == NULL)
+		return (0);
+	add_back(stack, maillon);
+	return (1);
+	return (0);
+}
