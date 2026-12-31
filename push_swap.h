@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ecahours <ecahours@learner.42.tech>        +#+  +:+       +#+        */
+/*   By: midriss <mdriss@learner.42.tech>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/29 15:23:03 by ecahours          #+#    #+#             */
-/*   Updated: 2026/12/30 20:02:36 by ecahours         ###   ########.fr       */
+/*   Updated: 2026/12/31 17:04:00 by midriss          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -110,4 +110,13 @@ int					get_strategy(char *str);
 int					ft_strcmp(char *s1, char *s2);
 int					find_strategy(char **argv);
 
+void				medium_sort(t_stack **a, t_stack **b, t_stats *stats);
+void				push_chunks(t_stack **a, t_stack **b, t_stats *stats,
+						int chunk_size);
+int					max_position(t_stack *stack);
+void				max_to_top(t_stack **b, t_stats *stats);
+void				push_back(t_stack **a, t_stack **b, t_stats *stats);
+void				process_chunk(t_stack **a, t_stack **b, t_stats *stats,
+						int range[]);
+int					ft_sqrt(int nb);
 #endif

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ecahours <ecahours@learner.42.tech>        +#+  +:+       +#+        */
+/*   By: midriss <mdriss@learner.42.tech>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/29 15:22:40 by ecahours          #+#    #+#             */
-/*   Updated: 2026/12/30 20:19:10 by ecahours         ###   ########.fr       */
+/*   Updated: 2026/12/31 17:23:19 by midriss          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,6 +16,11 @@ static void	sort_stack(t_stack **a, t_stack **b, t_stats *stats, int strategy)
 {
 	if (strategy == 1)
 		simple_sort(a, b, stats);
+	else if (strategy == 2)
+	{
+		set_ranks(*a);
+		medium_sort(a, b, stats);
+	}
 	else if (strategy == 3)
 	{
 		set_ranks(*a);
