@@ -1,7 +1,7 @@
 NAME = push_swap
 CC = cc
 CFLAGS = -Wall -Wextra -Werror
-SRCS = swap.c push.c rotate.c medium_utils.c reverse_rotate.c medium.c main.c stack.c parse.c disorder.c simple.c sort_small.c print_op.c execute_op.c check_stack.c rank.c complex.c option.c
+SRCS = swap.c push.c rotate.c medium_utils.c reverse_rotate.c medium.c main.c stack.c parse.c disorder.c simple.c sort_small.c print_op.c execute_op.c check_stack.c rank.c complex.c option.c bench.c put_fd.c
 OBJS = $(SRCS:.c=.o)
 
 all: $(NAME)

@@ -6,7 +6,7 @@
 /*   By: ecahours <ecahours@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/30 19:09:54 by ecahours          #+#    #+#             */
-/*   Updated: 2026/12/30 20:03:36 by ecahours         ###   ########.fr       */
+/*   Updated: 2027/01/01 19:25:21 by ecahours         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,4 +50,18 @@ int	find_strategy(char **argv)
 		i++;
 	}
 	return (res);
+}
+
+int	has_bench(char **argv)
+{
+	int	i;
+
+	i = 0;
+	while (argv[i])
+	{
+		if (ft_strcmp(argv[i], "--bench") == 0)
+			return (1);
+		i++;
+	}
+	return (0);
 }

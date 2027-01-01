@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: midriss <mdriss@learner.42.tech>           +#+  +:+       +#+        */
+/*   By: ecahours <ecahours@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/29 15:23:03 by ecahours          #+#    #+#             */
-/*   Updated: 2026/12/31 17:04:00 by midriss          ###   ########.fr       */
+/*   Updated: 2027/01/01 23:39:04 by ecahours         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -119,4 +119,12 @@ void				push_back(t_stack **a, t_stack **b, t_stats *stats);
 void				process_chunk(t_stack **a, t_stack **b, t_stats *stats,
 						int range[]);
 int					ft_sqrt(int nb);
+int					has_bench(char **argv);
+
+void				ft_putchar_fd(char c, int fd);
+void				ft_putstr_fd(char *s, int fd);
+void				ft_putnbr_fd(int n, int fd);
+void				print_bench(t_stats *stats, double disorder, int strategy);
+void				print_strategy(int strategy, double disorder);
+
 #endif
