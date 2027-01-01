@@ -26,14 +26,10 @@ static void	sort_stack(t_stack **a, t_stack **b, t_stats *stats, int strategy)
 		set_ranks(*a);
 		radix_sort(a, b, stats);
 	}
-	else if (stack_size(*a) <= 3)
-		sort_small(a, b, stats);
-	else if (stack_size(*a) <= 5)
-		sort_five(a, b, stats);
 	else
 	{
 		set_ranks(*a);
-		radix_sort(a, b, stats);
+		adaptive_sort(a, b, stats);
 	}
 }
 

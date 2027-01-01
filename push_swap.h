@@ -126,5 +126,6 @@ void				ft_putstr_fd(char *s, int fd);
 void				ft_putnbr_fd(int n, int fd);
 void				print_bench(t_stats *stats, double disorder, int strategy);
 void				print_strategy(int strategy, double disorder);
+void				adaptive_sort(t_stack **a, t_stack **b, t_stats *stats);
 
 #endif
