@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   medium.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: midriss <mdriss@learner.42.tech>           +#+  +:+       +#+        */
+/*   By: idriss <idriss@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/31 11:25:06 by midriss           #+#    #+#             */
-/*   Updated: 2026/12/31 17:15:27 by midriss          ###   ########.fr       */
+/*   Updated: 2027/01/01 21:19:45 by idriss           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -69,7 +69,7 @@ void	medium_sort(t_stack **a, t_stack **b, t_stats *stats)
 	size = stack_size(*a);
 	if (!size)
 		return ;
-	chunk_size = ft_sqrt(size);
+	chunk_size = ft_sqrt(size) * 3 / 2;
 	push_chunks(a, b, stats, chunk_size);
 	push_back(a, b, stats);
 }

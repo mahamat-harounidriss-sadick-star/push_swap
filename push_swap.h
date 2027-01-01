@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: midriss <mdriss@learner.42.tech>           +#+  +:+       +#+        */
+/*   By: idriss <idriss@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/29 15:23:03 by ecahours          #+#    #+#             */
-/*   Updated: 2026/12/31 17:04:00 by midriss          ###   ########.fr       */
+/*   Updated: 2027/01/01 20:10:56 by idriss           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -119,4 +119,7 @@ void				push_back(t_stack **a, t_stack **b, t_stats *stats);
 void				process_chunk(t_stack **a, t_stack **b, t_stats *stats,
 						int range[]);
 int					ft_sqrt(int nb);
+
+void adaptive_sort(t_stack **a, t_stack **b, t_stats *stats);
+
 #endif
