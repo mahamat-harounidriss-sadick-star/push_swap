@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   bench.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ecahours <ecahours@learner.42.tech>        +#+  +:+       +#+        */
+/*   By: midriss <mdriss@learner.42.tech>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2027/01/01 19:33:59 by ecahours          #+#    #+#             */
-/*   Updated: 2027/01/01 23:36:29 by ecahours         ###   ########.fr       */
+/*   Updated: 2027/01/02 10:48:32 by midriss          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -63,7 +63,7 @@ void	print_strategy(int strategy, double disorder)
 	else if (strategy == 3)
 		ft_putstr_fd("Complex / O(n log n)\n", 2);
 	else if (disorder < 0.2)
-		ft_putstr_fd("Adaptive / O(n)\n", 2);
+		ft_putstr_fd("Adaptive / O(n^2)\n", 2);
 	else if (disorder < 0.5)
 		ft_putstr_fd("Adaptive / O(n√n)\n", 2);
 	else

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   adaptive.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ecahours <ecahours@learner.42.tech>        +#+  +:+       +#+        */
+/*   By: midriss <mdriss@learner.42.tech>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2027/01/01 23:45:36 by ecahours          #+#    #+#             */
-/*   Updated: 2027/01/01 23:45:39 by ecahours         ###   ########.fr       */
+/*   Updated: 2027/01/02 10:24:15 by midriss          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,7 +29,7 @@ void	adaptive_sort(t_stack **a, t_stack **b, t_stats *stats)
 		disorder = compute_disorder(*a);
 		if (disorder < 0.2)
 			simple_sort(a, b, stats);
-		else if (size <= 100)
+		else if (disorder < 0.5)
 			medium_sort(a, b, stats);
 		else
 			radix_sort(a, b, stats);
